@@ -20,7 +20,7 @@ const FX = {
   base: 'EGP',
   updated: '2026-12-22',
   source: 'open.er-api.com',
-  perUSD: { EGP: 53.93, SAR: 3.75, USD: 1 }
+  perUSD: { EGP: 53.93, SAR: 3.75, AED: 3.6725, USD: 1 }
 };
 
 const ICONS = {
@@ -1036,7 +1036,7 @@ const L = (obj) => (obj && typeof obj === 'object' && ('ar' in obj || 'en' in ob
 
 /* ---------------- helpers ---------------- */
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const CUR_LABEL = { EGP: { ar: 'ج.م', en: 'EGP' }, SAR: { ar: 'ر.س', en: 'SAR' }, USD: { ar: '$', en: '$' } };
+const CUR_LABEL = { EGP: { ar: 'ج.م', en: 'EGP' }, SAR: { ar: 'ر.س', en: 'SAR' }, AED: { ar: 'د.إ', en: 'AED' }, USD: { ar: '$', en: '$' } };
 function convert(n) {
   const cur = state.currency || 'EGP';
   return Number(n) / FX.perUSD.EGP * FX.perUSD[cur];
@@ -1047,6 +1047,7 @@ const money = (n) => {
   const opts = cur === 'USD' ? { maximumFractionDigits: 2, minimumFractionDigits: 0 } : { maximumFractionDigits: 0 };
   return v.toLocaleString('en-US', opts) + ' ' + (CUR_LABEL[cur] ? CUR_LABEL[cur][state.lang] : t('currency'));
 };
+const moneyEGP = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' ' + (state.lang === 'ar' ? 'ج.م' : 'EGP');
 const icon = (name, cls) => '<span class="ico ' + (cls || '') + '"><svg viewBox="0 0 24 24">' + (ICONS[name] || '') + '</svg></span>';
 const byId = (id) => SERVICES.find((s) => s.id === id);
 const catById = (id) => CATS.find((c) => c.id === id);
@@ -1173,7 +1174,7 @@ function renderHeader() {
         '<button class="icon-btn" data-search-open aria-label="' + t('search') + '">' + icon('search') + '</button>' +
         '<button class="icon-btn" data-account aria-label="' + t('account') + '">' + icon('user') + '</button>' +
         '<select class="cur-select" data-currency aria-label="' + (state.lang === 'ar' ? 'العملة' : 'Currency') + '">' +
-          ['EGP', 'SAR', 'USD'].map((c) => '<option value="' + c + '"' + ((state.currency || 'EGP') === c ? ' selected' : '') + '>' + (state.lang === 'ar' ? CUR_LABEL[c].ar : c) + '</option>').join('') +
+          ['EGP', 'SAR', 'AED', 'USD'].map((c) => '<option value="' + c + '"' + ((state.currency || 'EGP') === c ? ' selected' : '') + '>' + (state.lang === 'ar' ? CUR_LABEL[c].ar : c) + '</option>').join('') +
         '</select>' +
         '<button class="icon-btn lang-btn" data-lang-toggle aria-label="Language">' + (state.lang === 'ar' ? 'EN' : 'ع') + '</button>' +
         '<button class="icon-btn" data-theme-toggle aria-label="' + t('theme') + '"></button>' +
@@ -1609,12 +1610,12 @@ function orderText() {
   const lines = state.cart.map((l, i) => {
     const s = byId(l.id);
     const fl = svcFields(s).map((f, j) => '\n   ' + L(f.label) + ': ' + ((l.fields && l.fields[j]) || '')).join('');
-    return (i + 1) + '. ' + L(s.title) + '\n   ' + (ar ? 'الكمية' : 'Qty') + ': ' + l.qty + ' × ' + money(s.price) + ' = ' + money(s.price * l.qty) + fl;
+    return (i + 1) + '. ' + L(s.title) + '\n   ' + (ar ? 'الكمية' : 'Qty') + ': ' + l.qty + ' × ' + moneyEGP(s.price) + ' = ' + moneyEGP(s.price * l.qty) + fl;
   }).join('\n');
   const off = Math.round(cartSubtotal() * couponRate());
   return (ar ? 'طلب جديد من Sou mart' : 'New Sou mart order') + '\n\n' + lines +
-    '\n\n' + (ar ? 'الإجمالي' : 'Total') + ': ' + money(cartTotal()) +
-    (off ? '\n' + (ar ? 'كود الخصم' : 'Coupon') + ': ' + state.coupon + ' (-' + money(off) + ')' : '');
+    '\n\n' + (ar ? 'الإجمالي' : 'Total') + ': ' + moneyEGP(cartTotal()) +
+    (off ? '\n' + (ar ? 'كود الخصم' : 'Coupon') + ': ' + state.coupon + ' (-' + moneyEGP(off) + ')' : '');
 }
 
 function openCheckout() {
@@ -1625,18 +1626,34 @@ function openCheckout() {
     return;
   }
   const ar = state.lang === 'ar';
-  const text = orderText();
+  const ref = 'SM-' + Date.now().toString(36).toUpperCase().slice(-6);
+  const text = orderText() + '\n\n' + (ar ? 'رقم الطلب' : 'Order ref') + ': ' + ref;
   const m = document.createElement('div');
   m.className = 'modal open';
   m.innerHTML = '<div class="modal-card"><button class="modal-close" data-close-modal>' + icon('close') + '</button>' +
     '<h3>' + t('orderReady') + '</h3><p>' + t('orderReadyText') + '</p>' +
+    '<div class="kv"><span>' + (ar ? 'رقم الطلب' : 'Order ref') + '</span><b>' + ref + '</b></div>' +
     '<div class="kv"><span>' + t('total') + '</span><b>' + money(cartTotal()) + '</b></div>' +
+    ((state.currency || 'EGP') !== 'EGP' ? '<div class="kv"><span>' + (ar ? 'يعادل بالجنيه' : 'In EGP') + '</span><b>' + moneyEGP(cartTotal()) + '</b></div>' : '') +
     '<div class="order-preview">' + esc(text) + '</div>' +
-    '<div class="modal-actions"><a class="btn btn-primary" href="https://wa.me/' + STORE.whatsapp + '?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">' + icon('whatsapp') + t('sendOrder') + '</a>' +
+    '<h4 class="pay-title">' + (ar ? 'اختاري طريقة الدفع' : 'Choose payment method') + '</h4>' +
+    ((state.currency || 'EGP') !== 'EGP'
+      ? '<div class="pay-opt pay-off"><div class="pay-head">' + icon('wallet') + '<b>PayPal — ' + (ar ? 'بطاقة بدون حساب' : 'card, no account needed') + '</b> <span class="soon">' + (ar ? 'قريبًا' : 'soon') + '</span></div>' +
+        '<div class="pay-body">' + (ar ? 'الدفع بالبطاقة للخليج هيتم تفعيله هنا أول ما حساب PayPal يشتغل.' : 'Card payment for the Gulf will be enabled here once the PayPal account is live.') + '</div></div>'
+      : '<div class="pay-opt"><div class="pay-head">' + icon('wallet') + '<b>' + (ar ? 'تحويل بنكي / إنستاباي' : 'Bank transfer / InstaPay') + '</b></div>' +
+        '<div class="pay-body">' + (ar ? 'الاسم' : 'Name') + ': Asmaa Ramadan Salman<br>' + (ar ? 'البنك' : 'Bank') + ': Banque Misr<br>IBAN: <span class="mono" id="ibanVal">EG270002083108310245000010758</span> <button class="link-btn" data-copy-iban>' + (ar ? 'نسخ' : 'Copy') + '</button></div></div>') +
+    '<div class="pay-opt"><div class="pay-head">' + icon('wallet') + '<b>Binance Pay</b></div>' +
+      '<div class="pay-body">Pay ID: <span class="mono">1036818594</span> — ' + (ar ? 'متاح لكل الدول' : 'available worldwide') + '</div></div>' +
+    '<div class="pay-opt pay-off"><div class="pay-head">' + icon('wallet') + '<b>USDT (TRC20)</b> <span class="soon">' + (ar ? 'قريبًا' : 'soon') + '</span></div>' +
+      '<div class="pay-body">' + (ar ? 'عنوان المحفظة هيتم إضافته هنا.' : 'Wallet address coming here.') + '</div></div>' +
+    '<div class="pay-opt pay-off"><div class="pay-head">' + icon('wallet') + '<b>' + (ar ? 'مدى / كي نت / STC Pay / Apple Pay' : 'mada / KNET / STC Pay / Apple Pay') + '</b> <span class="soon">' + (ar ? 'قريبًا' : 'soon') + '</span></div>' +
+      '<div class="pay-body">' + (ar ? 'محتاجة بوابة دفع خليجية وسجل تجاري — مش متاحة للدفع دلوقتي.' : 'Needs a Gulf gateway and commercial registration — not payable yet.') + '</div></div>' +
+    '<p class="pay-note">' + (ar ? 'بعد التحويل ابعت إثبات الدفع على بوت التليجرام <b>@Soumartordersbot</b> مع رقم الطلب <b>' + ref + '</b>، ونأكدلك الطلب ونبدأ التنفيذ.' : 'After paying, send the receipt to <b>@Soumartordersbot</b> with order ref <b>' + ref + '</b>.') + '</p>' +
+    '<div class="modal-actions"><a class="btn btn-primary" href="https://t.me/Soumartordersbot?start=' + encodeURIComponent(ref) + '" target="_blank" rel="noopener">' + icon('send') + (ar ? 'أرسل الإثبات على تليجرام' : 'Send receipt on Telegram') + '</a>' +
+    '<a class="btn btn-ghost" href="https://wa.me/' + STORE.whatsapp + '?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">' + icon('whatsapp') + t('sendOrder') + '</a>' +
     '<button class="btn btn-ghost" data-close-modal>' + t('close') + '</button></div>' +
     '<div class="copy-row"><button class="link-btn" data-copy-order>' + icon('check') + t('copyOrder') + '</button></div>' +
-    '<p style="margin-top:10px;font-size:12.5px;color:var(--muted)">' + t('orderSendNote') + '</p>' +
-    '<p style="margin-top:12px;font-size:12px;color:var(--muted)">' + (ar ? 'الدفع بالكارت يكون متاح بعد إضافة بوابة الدفع.' : 'Card payment will be available once the gateway is added.') + '</p></div>';
+    '<p style="margin-top:10px;font-size:12.5px;color:var(--muted)">' + t('orderSendNote') + '</p></div>';
   document.body.appendChild(m);
   document.body.classList.add('modal-open');
 }
@@ -1701,6 +1718,38 @@ function refreshChrome() {
 }
 
 /* ---------------- render & route ---------------- */
+
+function updateSeo(parts) {
+  const base = 'https://soumartstore.github.io';
+  let title = 'Sou mart — خدمات السوشيال ميديا والاشتراكات';
+  let desc = 'Sou mart: متابعين ومشاهدات وتفاعل لكل المنصات، واشتراكات مواقع بريميوم. أسعار بالجنيه المصري، دفع فودافون كاش وإنستاباي.';
+  let path = '/';
+  if (parts.length) {
+    if (parts[0] === 'product' || parts[0] === 's') {
+      const svc = byId(parts[1] || '');
+      if (svc) { title = L(svc.title) + ' | Sou mart'; desc = L(svc.title) + ' — ' + (svc.desc ? L(svc.desc)[0] : '') ; path = '/product/' + svc.id; }
+    } else if (parts[0] === 'collection' || parts[0] === 'c') {
+      const cat = CATS.find(function (c) { return c.id === parts[1]; });
+      if (cat) { title = L(cat.name) + ' | Sou mart'; path = '/collection/' + cat.id; }
+    } else if (parts[0] === 'all') { title = 'كل الخدمات | Sou mart'; path = '/all'; }
+    else if (parts[0] === 'cart') { title = 'السلة | Sou mart'; path = '/cart'; }
+    else if (parts[0] === 'policies') { title = 'السياسات | Sou mart'; path = '/policies'; }
+  }
+  document.title = title;
+  function setTag(attr, key, val) {
+    let el = document.head.querySelector('meta[' + attr + '="' + key + '"]');
+    if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+    el.setAttribute('content', val);
+  }
+  setTag('name', 'description', desc);
+  setTag('property', 'og:title', title);
+  setTag('property', 'og:description', desc);
+  setTag('property', 'og:url', base + path);
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
+  link.href = base + path;
+}
+
 function render(route) {
   const parts = route.split('/').filter(Boolean);
   let html = '';
@@ -1713,6 +1762,7 @@ function render(route) {
   else html = renderHome();
 
   root().innerHTML = html;
+  updateSeo(parts);
   applyTheme(); applyLang();
   document.body.classList.toggle('has-sticky-buy', !!document.querySelector('.sticky-buy'));
   observeReveals();
@@ -1987,6 +2037,13 @@ document.addEventListener('click', (e) => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
     } else { fallbackCopy(text, done); }
+    return;
+  }
+  const ibanBtn = e.target.closest('[data-copy-iban]');
+  if (ibanBtn) {
+    const v = 'EG270002083108310245000010758';
+    const done = () => { ibanBtn.textContent = state.lang === 'ar' ? 'تم النسخ' : 'Copied'; setTimeout(() => { ibanBtn.textContent = state.lang === 'ar' ? 'نسخ' : 'Copy'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(done).catch(() => {}); } else { done(); }
     return;
   }
   const closeModal = e.target.closest('[data-close-modal]');

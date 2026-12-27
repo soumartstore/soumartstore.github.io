@@ -759,3 +759,12 @@ p { margin: 0; }
   .cart-btn .cart-label{display:none}
   .logo-text span{font-size:10.5px;letter-spacing:2px}
 }
+
+.pay-title{margin:16px 0 8px;font-size:15px}
+.pay-opt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:rgba(255,255,255,.03)}
+.pay-off{opacity:.55}
+.pay-head{display:flex;align-items:center;gap:8px;font-size:14px}
+.pay-body{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.8;word-break:break-all}
+.pay-body .mono{color:var(--ink);font-weight:700;font-family:ui-monospace,monospace;font-size:12px}
+.pay-note{font-size:12.5px;line-height:1.8;color:var(--yellow);background:rgba(247,236,6,.08);border:1px solid rgba(247,236,6,.22);border-radius:12px;padding:10px 12px;margin:10px 0}
+.soon{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:1px 6px}
