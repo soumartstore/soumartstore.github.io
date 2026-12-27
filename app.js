@@ -18,9 +18,9 @@ const STORE = {
 /* أسعار الصرف المعلنة — تُحدَّث من هنا. المصدر: open.er-api.com بتاريخ 22 ديسمبر 2026 */
 const FX = {
   base: 'EGP',
-  updated: '2026-12-22',
+  updated: '2026-12-27',
   source: 'open.er-api.com',
-  perUSD: { EGP: 53.93, SAR: 3.75, AED: 3.6725, USD: 1 }
+  perUSD: { EGP: 53.878, SAR: 3.75, AED: 3.6725, USD: 1 }
 };
 
 const ICONS = {
@@ -1654,9 +1654,8 @@ function openCheckout() {
     ((state.currency || 'EGP') !== 'EGP'
       ? '<div class="pay-opt pay-off"><div class="pay-head">' + icon('wallet') + '<b>PayPal — ' + (ar ? 'بطاقة بدون حساب' : 'card, no account needed') + '</b> <span class="soon">' + (ar ? 'قريبًا' : 'soon') + '</span></div>' +
         '<div class="pay-body">' + (ar ? 'الدفع بالبطاقة للخليج هيتم تفعيله هنا أول ما حساب PayPal يشتغل.' : 'Card payment for the Gulf will be enabled here once the PayPal account is live.') + '</div></div>'
-      : '') +
-    '<div class="pay-opt"><div class="pay-head">' + icon('wallet') + '<b>' + (ar ? 'تحويل بنكي / إنستاباي' : 'Bank transfer / InstaPay') + '</b></div>' +
-        '<div class="pay-body">' + (ar ? 'الاسم' : 'Name') + ': Asmaa Ramadan Salman<br>' + (ar ? 'البنك' : 'Bank') + ': Banque Misr<br>IBAN: <span class="mono" id="ibanVal">EG270002083108310245000010758</span> <button class="link-btn" data-copy-iban>' + (ar ? 'نسخ' : 'Copy') + '</button></div></div>' +
+      : '<div class="pay-opt"><div class="pay-head">' + icon('wallet') + '<b>' + (ar ? 'تحويل بنكي / إنستاباي' : 'Bank transfer / InstaPay') + '</b></div>' +
+        '<div class="pay-body">' + (ar ? 'الاسم' : 'Name') + ': Asmaa Ramadan Salman<br>' + (ar ? 'البنك' : 'Bank') + ': Banque Misr<br>IBAN: <span class="mono" id="ibanVal">EG270002083108310245000010758</span> <button class="link-btn" data-copy-iban>' + (ar ? 'نسخ' : 'Copy') + '</button></div></div>') +
     '<div class="pay-opt"><div class="pay-head">' + icon('wallet') + '<b>Binance Pay</b></div>' +
       '<div class="pay-body">Pay ID: <span class="mono">1036818594</span> — ' + (ar ? 'متاح لكل الدول' : 'available worldwide') + '</div></div>' +
     '<div class="pay-opt pay-off"><div class="pay-head">' + icon('wallet') + '<b>USDT (TRC20)</b> <span class="soon">' + (ar ? 'قريبًا' : 'soon') + '</span></div>' +
