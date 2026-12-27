@@ -1048,6 +1048,20 @@ const money = (n) => {
   return v.toLocaleString('en-US', opts) + ' ' + (CUR_LABEL[cur] ? CUR_LABEL[cur][state.lang] : t('currency'));
 };
 const moneyEGP = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' ' + (state.lang === 'ar' ? 'ج.م' : 'EGP');
+const BOTCODE = {"ig-followers-1k":"000","ig-followers-5k":"001","tt-followers-1k":"002","fb-followers-1k":"003","x-followers-1k":"004","tt-views-10k":"005","yt-views-1k":"006","reels-views-5k":"007","story-views-2k":"008","ig-likes-1k":"009","ig-saves-500":"00a","tt-likes-1k":"00b","yt-subs-500":"00c","yt-watchtime-1000":"00d","ig-comments-100":"00e","tt-comments-50":"00f","live-viewers-500":"00g","live-viewers-1000":"00h","tg-members-1k":"00i","tg-views-5k":"00j","sub-netflix-1m":"00k","sub-spotify-3m":"00l","sub-shahid-1m":"00m","sub-ytpremium-1m":"00n","sub-canva-1m":"00o","ds-logo":"00p","ds-brand":"00q","ds-social":"00r","ds-pack":"00s","ds-thumb":"00t","wb-landing":"00u","wb-store":"00v","wb-booking":"00w","wb-portfolio":"00x","wb-speed":"00y","bd-launch":"00z","bd-store":"010","bd-content":"011","bd-growth30":"012","bd-brand-site":"013","un-ig":"014","un-tt":"015","un-x":"016","un-tg":"017","un-two":"018","sv-ig-manage":"019","sv-tt-manage":"01a","sv-copy":"01b","sv-ads":"01c","sv-report":"01d","ft-domain":"01e","ft-email":"01f","ft-seo":"01g","ft-pay":"01h","ft-analytics":"01i","acc-ig-aged":"01j","acc-ig-1k":"01k","acc-ig-5k":"01l","acc-x-aged":"01m","acc-x-10k":"01n","acc-tiktok-1k":"01o","acc-tiktok-10k":"01p","acc-verify":"01q"};
+function botCartPayload() {
+  const items = state.cart.slice(0, 8);
+  if (!items.length) return null;
+  const parts = [];
+  for (const l of items) {
+    const c = BOTCODE[l.id];
+    if (!c) return null;
+    const q = Math.max(1, Math.min(99, Number(l.qty) || 1));
+    parts.push(c + 'x' + q);
+  }
+  const p = 'v1-' + parts.join('-');
+  return p.length <= 51 ? p : null;
+}
 const icon = (name, cls) => '<span class="ico ' + (cls || '') + '"><svg viewBox="0 0 24 24">' + (ICONS[name] || '') + '</svg></span>';
 const byId = (id) => SERVICES.find((s) => s.id === id);
 const catById = (id) => CATS.find((c) => c.id === id);
@@ -1649,7 +1663,8 @@ function openCheckout() {
     '<div class="pay-opt pay-off"><div class="pay-head">' + icon('wallet') + '<b>' + (ar ? 'مدى / كي نت / STC Pay / Apple Pay' : 'mada / KNET / STC Pay / Apple Pay') + '</b> <span class="soon">' + (ar ? 'قريبًا' : 'soon') + '</span></div>' +
       '<div class="pay-body">' + (ar ? 'محتاجة بوابة دفع خليجية وسجل تجاري — مش متاحة للدفع دلوقتي.' : 'Needs a Gulf gateway and commercial registration — not payable yet.') + '</div></div>' +
     '<p class="pay-note">' + (ar ? 'بعد التحويل ابعت إثبات الدفع على بوت التليجرام <b>@Soumartordersbot</b> مع رقم الطلب <b>' + ref + '</b>، ونأكدلك الطلب ونبدأ التنفيذ.' : 'After paying, send the receipt to <b>@Soumartordersbot</b> with order ref <b>' + ref + '</b>.') + '</p>' +
-    '<div class="modal-actions"><a class="btn btn-primary" href="https://t.me/Soumartordersbot?start=' + encodeURIComponent(ref) + '" target="_blank" rel="noopener">' + icon('send') + (ar ? 'أرسل الإثبات على تليجرام' : 'Send receipt on Telegram') + '</a>' +
+    '<div class="modal-actions">' + (botCartPayload() ? '<a class="btn btn-primary" href="https://t.me/Soumartordersbot?start=' + botCartPayload() + '" target="_blank" rel="noopener">' + icon('send') + (ar ? 'أرسل السلة للبوت' : 'Send cart to bot') + '</a>' : '<p class="pay-note">' + (ar ? 'السلة أكبر من حد البوت (٨ بنود / ٥١ حرف) — استخدمي واتساب.' : 'Cart exceeds bot limit — use WhatsApp.') + '</p>') +
+    '<a class="btn btn-ghost" href="https://t.me/Soumartordersbot?start=' + encodeURIComponent(ref) + '" target="_blank" rel="noopener">' + icon('send') + (ar ? 'أرسل الإثبات على تليجرام' : 'Send receipt on Telegram') + '</a>' +
     '<a class="btn btn-ghost" href="https://wa.me/' + STORE.whatsapp + '?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">' + icon('whatsapp') + t('sendOrder') + '</a>' +
     '<button class="btn btn-ghost" data-close-modal>' + t('close') + '</button></div>' +
     '<div class="copy-row"><button class="link-btn" data-copy-order>' + icon('check') + t('copyOrder') + '</button></div>' +

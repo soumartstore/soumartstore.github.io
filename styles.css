@@ -640,7 +640,9 @@ p { margin: 0; }
 .modal-card .kv b { color: var(--yellow); }
 .order-preview { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 12.5px; color: var(--ink-2); white-space: pre-wrap; max-height: 220px; overflow-y: auto; line-height: 1.8; margin-bottom: 14px; font-family: ui-monospace, "SF Mono", Menlo, monospace; text-align: start; unicode-bidi: plaintext; }
 .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.modal-actions .btn { flex: 1; min-width: 130px; }
+.modal-actions .btn { flex: 1 1 100%; min-width: 0; max-width: 100%; white-space: normal; }
+@media (min-width: 480px) { .modal-actions .btn { flex: 1 1 calc(50% - 5px); min-width: 0; } }
+.modal-card { max-width: 100%; overflow-x: hidden; }
 
 /* ---------- toast ---------- */
 .toast { position: fixed; inset-inline: 20px; bottom: 24px; z-index: 120; display: flex; justify-content: center; pointer-events: none; }
