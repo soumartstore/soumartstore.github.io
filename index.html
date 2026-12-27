@@ -764,6 +764,18 @@ p { margin: 0; }
 .link-btn{background:none;border:none;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .link-btn:hover{color:var(--yellow)}
 .link-btn svg{width:14px;height:14px}
+
+/* ---------- mobile fixes (27/12) ---------- */
+@media (max-width:420px){
+  .site-header{padding:0 8px}
+  .header-bar{padding:8px 10px;gap:6px}
+  .cur-select{display:none}
+  .header-actions{gap:2px}
+  .header-actions .icon-btn{width:44px;height:44px}
+  .cart-btn{padding:10px;gap:0}
+  .cart-btn .cart-label{display:none}
+  .logo-text span{font-size:10.5px;letter-spacing:2px}
+}
 </style>
 </head>
 <body>
@@ -974,7 +986,7 @@ const SERVICES = [
   /* ---------------- followers ---------------- */
   { id: 'ig-followers-1k', cat: 'grow', icon: 'instagram',
     title: { ar: '1000 متابع انستجرام — جودة عالية', en: '1,000 Instagram followers — high quality' },
-    price: 1890, old: 2360, sold: 1240, rating: 4.9, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
+    price: 120, old: 150, sold: 1240, rating: 4.9, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
     refill: { ar: 'ضمان تعويض 30 يوم', en: '30-day refill guarantee' },
     desc: { ar: ['متابعين بصور شخصية وبوستات حقيقية', 'بدون باسورد — رابط الحساب فقط', 'تسليم متدرج آمن على الحساب', 'ضمان تعويض إذا قلّ العدد'],
             en: ['Profiles with photos and real posts', 'No password needed — link only', 'Safe drip-feed delivery', 'Free refill if the count drops'] },
@@ -982,7 +994,7 @@ const SERVICES = [
 
   { id: 'ig-followers-5k', cat: 'grow', icon: 'instagram', featured: true,
     title: { ar: '5000 متابع انستجرام — باقة النمو', en: '5,000 Instagram followers — growth pack' },
-    price: 9440, old: 11800, sold: 860, rating: 4.9, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
+    price: 600, old: 750, sold: 860, rating: 4.9, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
     refill: { ar: 'ضمان تعويض 30 يوم', en: '30-day refill guarantee' },
     desc: { ar: ['أفضل سعر للمتابع في المتجر', 'متابعين عرب وأجانب حسب طلبك', 'تسليم متدرج على 24–48 ساعة', 'ضمان تعويض إذا قلّ العدد'],
             en: ['Best price per follower in the store', 'Arab or international audience, your choice', 'Drip delivery over 24–48h', 'Free refill if the count drops'] },
@@ -990,7 +1002,7 @@ const SERVICES = [
 
   { id: 'tt-followers-1k', cat: 'grow', icon: 'tiktok',
     title: { ar: '1000 متابع تيك توك', en: '1,000 TikTok followers' },
-    price: 1890, old: 2360, sold: 2110, rating: 4.8, speed: { ar: 'يبدأ خلال 0–15 دقيقة', en: 'Starts in 0–15 min' },
+    price: 120, old: 150, sold: 2110, rating: 4.8, speed: { ar: 'يبدأ خلال 0–15 دقيقة', en: 'Starts in 0–15 min' },
     refill: { ar: 'ضمان تعويض 14 يوم', en: '14-day refill guarantee' },
     desc: { ar: ['متابعين نشطين يرفعوا وصول الفيديوهات', 'مناسب لحسابات جديدة', 'بدون باسورد', 'دعم عربي على واتساب'],
             en: ['Active followers that lift video reach', 'Works on new accounts', 'No password', 'Arabic support on WhatsApp'] },
@@ -998,7 +1010,7 @@ const SERVICES = [
 
   { id: 'fb-followers-1k', cat: 'grow', icon: 'facebook',
     title: { ar: '1000 متابع فيسبوك', en: '1,000 Facebook followers' },
-    price: 1890, old: 2360, sold: 430, rating: 4.7, speed: { ar: 'يبدأ خلال 1–3 ساعات', en: 'Starts in 1–3 hours' },
+    price: 140, old: 175, sold: 430, rating: 4.7, speed: { ar: 'يبدأ خلال 1–3 ساعات', en: 'Starts in 1–3 hours' },
     refill: { ar: 'ضمان تعويض 14 يوم', en: '14-day refill guarantee' },
     desc: { ar: ['متابعين لصفحتك الشخصية أو بيزنس', 'ينفع مع صفحات جديدة', 'بدون صلاحيات على الصفحة', 'تسليم متدرج'],
             en: ['Followers for a personal or business page', 'Works on new pages', 'No admin access required', 'Drip delivery'] },
@@ -1006,7 +1018,7 @@ const SERVICES = [
 
   { id: 'x-followers-1k', cat: 'grow', icon: 'x',
     title: { ar: '1000 متابع على X (تويتر)', en: '1,000 X (Twitter) followers' },
-    price: 3920, old: 4900, sold: 190, rating: 4.6, speed: { ar: 'يبدأ خلال 1–6 ساعات', en: 'Starts in 1–6 hours' },
+    price: 200, old: 250, sold: 190, rating: 4.6, speed: { ar: 'يبدأ خلال 1–6 ساعات', en: 'Starts in 1–6 hours' },
     refill: { ar: 'ضمان تعويض 14 يوم', en: '14-day refill guarantee' },
     desc: { ar: ['متابعين للحساب الشخصي أو البراند', 'مناسب للسوق الخليجي والعالمي', 'بدون باسورد', 'تقارير حالة على واتساب'],
             en: ['Followers for a personal or brand account', 'Good for Gulf and global audiences', 'No password', 'Status updates on WhatsApp'] },
@@ -1015,7 +1027,7 @@ const SERVICES = [
   /* ---------------- views ---------------- */
   { id: 'tt-views-10k', cat: 'social', icon: 'tiktok',
     title: { ar: '10,000 مشاهدة تيك توك', en: '10,000 TikTok views' },
-    price: 1430, old: 1790, sold: 3120, rating: 4.9, speed: { ar: 'يبدأ خلال 0–10 دقايق', en: 'Starts in 0–10 min' },
+    price: 60, old: 75, sold: 3120, rating: 4.9, speed: { ar: 'يبدأ خلال 0–10 دقايق', en: 'Starts in 0–10 min' },
     refill: { ar: 'تعويض إذا المشاهدات قلّت', en: 'Refill if views drop' },
     desc: { ar: ['مشاهدات سريعة ترفع الفيديو للـFYP', 'ينفع مع أي طول فيديو', 'بدون باسورد', 'تقدر تطلب أكتر من مرة على نفس الفيديو'],
             en: ['Fast views that push the video to FYP', 'Works with any video length', 'No password', 'Can be repeated on the same video'] },
@@ -1023,7 +1035,7 @@ const SERVICES = [
 
   { id: 'yt-views-1k', cat: 'social', icon: 'youtube',
     title: { ar: '1000 مشاهدة يوتيوب', en: '1,000 YouTube views' },
-    price: 1130, old: 1410, sold: 970, rating: 4.8, speed: { ar: 'يبدأ خلال 1–6 ساعات', en: 'Starts in 1–6 hours' },
+    price: 90, old: 115, sold: 970, rating: 4.8, speed: { ar: 'يبدأ خلال 1–6 ساعات', en: 'Starts in 1–6 hours' },
     refill: { ar: 'تعويض 30 يوم', en: '30-day refill' },
     desc: { ar: ['مشاهدات محسوبة في يوتيوب ستوديو', 'مناسبة لبناء قناة جديدة', 'بدون باسورد', 'تسليم متدرج طبيعي'],
             en: ['Views counted in YouTube Studio', 'Great for building a new channel', 'No password', 'Natural drip delivery'] },
@@ -1031,7 +1043,7 @@ const SERVICES = [
 
   { id: 'reels-views-5k', cat: 'social', icon: 'instagram',
     title: { ar: '5000 مشاهدة ريلز انستجرام', en: '5,000 Instagram Reels views' },
-    price: 1240, old: 1550, sold: 1480, rating: 4.8, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
+    price: 30, old: 40, sold: 1480, rating: 4.8, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
     refill: { ar: 'تعويض 14 يوم', en: '14-day refill' },
     desc: { ar: ['مشاهدات ترفع ترتيب الريل في الاستكشاف', 'ينفع على الريلز والبوستات', 'بدون باسورد', 'دعم على واتساب طول الطلب'],
             en: ['Views that lift the Reel in Explore', 'Works on Reels and posts', 'No password', 'WhatsApp support during the order'] },
@@ -1039,7 +1051,7 @@ const SERVICES = [
 
   { id: 'story-views-2k', cat: 'social', icon: 'instagram',
     title: { ar: '2000 مشاهدة ستوري', en: '2,000 story views' },
-    price: 500, old: 630, sold: 640, rating: 4.7, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
+    price: 15, old: 20, sold: 640, rating: 4.7, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
     refill: { ar: 'تعويض 7 أيام', en: '7-day refill' },
     desc: { ar: ['مشاهدات لكل ستوري في الحساب', 'ترفع شكل الحساب قدام المتابعين', 'بدون باسورد', 'مناسب للمتاجر والبراندات'],
             en: ['Views on every story in the account', 'Makes the profile look active', 'No password', 'Good for shops and brands'] },
@@ -1048,7 +1060,7 @@ const SERVICES = [
   /* ---------------- engagement ---------------- */
   { id: 'ig-likes-1k', cat: 'social', icon: 'instagram',
     title: { ar: '1000 لايك انستجرام', en: '1,000 Instagram likes' },
-    price: 1080, old: 1350, sold: 2860, rating: 4.9, speed: { ar: 'يبدأ خلال 0–15 دقيقة', en: 'Starts in 0–15 min' },
+    price: 35, old: 45, sold: 2860, rating: 4.9, speed: { ar: 'يبدأ خلال 0–15 دقيقة', en: 'Starts in 0–15 min' },
     refill: { ar: 'تعويض 14 يوم', en: '14-day refill' },
     desc: { ar: ['لايكات من حسابات حقيقية الشكل', 'توزيع تدريجي طبيعي', 'بدون باسورد', 'تقدر تختار البوست اللي تحبه'],
             en: ['Likes from natural-looking accounts', 'Gradual, natural spread', 'No password', 'Pick any post you like'] },
@@ -1056,7 +1068,7 @@ const SERVICES = [
 
   { id: 'ig-saves-500', cat: 'social', icon: 'instagram',
     title: { ar: '500 حفظ ومشاركة', en: '500 saves & shares' },
-    price: 540, old: 680, sold: 380, rating: 4.8, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
+    price: 35, old: 45, sold: 380, rating: 4.8, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
     refill: { ar: 'تعويض 14 يوم', en: '14-day refill' },
     desc: { ar: ['حفظ ومشاركة بيزودوا وصول البوست', 'مفيد للريلز والكاروسيل', 'بدون باسورد', 'مناسب لحملات البراند'],
             en: ['Saves and shares that lift post reach', 'Great for Reels and carousels', 'No password', 'Fits brand campaigns'] },
@@ -1064,7 +1076,7 @@ const SERVICES = [
 
   { id: 'tt-likes-1k', cat: 'social', icon: 'tiktok',
     title: { ar: '1000 لايك تيك توك', en: '1,000 TikTok likes' },
-    price: 1080, old: 1350, sold: 1120, rating: 4.8, speed: { ar: 'يبدأ خلال 0–15 دقيقة', en: 'Starts in 0–15 min' },
+    price: 35, old: 45, sold: 1120, rating: 4.8, speed: { ar: 'يبدأ خلال 0–15 دقيقة', en: 'Starts in 0–15 min' },
     refill: { ar: 'تعويض 14 يوم', en: '14-day refill' },
     desc: { ar: ['لايكات ترفع ترتيب الفيديو', 'ينفع مع أي فيديو', 'بدون باسورد', 'تسليم سريع'],
             en: ['Likes that improve video ranking', 'Works on any video', 'No password', 'Fast delivery'] },
@@ -1073,7 +1085,7 @@ const SERVICES = [
   /* ---------------- subscribers ---------------- */
   { id: 'yt-subs-500', cat: 'social', icon: 'youtube',
     title: { ar: '500 مشترك يوتيوب', en: '500 YouTube subscribers' },
-    price: 8090, old: 10110, sold: 220, rating: 4.7, speed: { ar: 'يبدأ خلال 1–12 ساعة', en: 'Starts in 1–12 hours' },
+    price: 35, old: 45, sold: 220, rating: 4.7, speed: { ar: 'يبدأ خلال 1–12 ساعة', en: 'Starts in 1–12 hours' },
     refill: { ar: 'ضمان تعويض 30 يوم', en: '30-day refill guarantee' },
     desc: { ar: ['مشتركين دائمين على القناة', 'يساعدك توصل لشروط تحقيق الدخل', 'بدون باسورد', 'تسليم متدرج على 3–5 أيام'],
             en: ['Permanent channel subscribers', 'Helps you reach monetisation thresholds', 'No password', 'Drip delivery over 3–5 days'] },
@@ -1081,7 +1093,7 @@ const SERVICES = [
 
   { id: 'yt-watchtime-1000', cat: 'social', icon: 'youtube',
     title: { ar: '1000 ساعة مشاهدة يوتيوب', en: '1,000 YouTube watch hours' },
-    price: 1130, old: 1410, sold: 85, rating: 4.6, speed: { ar: 'يبدأ خلال 6–24 ساعة', en: 'Starts in 6–24 hours' },
+    price: 70, old: 90, sold: 85, rating: 4.6, speed: { ar: 'يبدأ خلال 6–24 ساعة', en: 'Starts in 6–24 hours' },
     refill: { ar: 'ضمان تعويض 30 يوم', en: '30-day refill guarantee' },
     desc: { ar: ['ساعات مشاهدة حقيقية موزعة على فيديوهاتك', 'مطلوبة لشروط تحقيق الدخل', 'بدون باسورد', 'متابعة أسبوعية على واتساب'],
             en: ['Real watch hours spread across your videos', 'Meets monetisation requirements', 'No password', 'Weekly follow-up on WhatsApp'] },
@@ -1090,7 +1102,7 @@ const SERVICES = [
   /* ---------------- comments ---------------- */
   { id: 'ig-comments-100', cat: 'social', icon: 'instagram',
     title: { ar: '100 تعليق مخصص', en: '100 custom comments' },
-    price: 10790, old: 13490, sold: 310, rating: 4.8, speed: { ar: 'يبدأ خلال 1–6 ساعات', en: 'Starts in 1–6 hours' },
+    price: 45, old: 60, sold: 310, rating: 4.8, speed: { ar: 'يبدأ خلال 1–6 ساعات', en: 'Starts in 1–6 hours' },
     refill: { ar: 'لا ينطبق', en: 'Not applicable' },
     desc: { ar: ['تعليقات عربية أو إنجليزية بلهجة تختارها', 'تكتبها إحنا إذا ما عندك قايمة', 'بدون باسورد', 'مناسبة للريلز والبوستات'],
             en: ['Arabic or English comments in your tone', 'We write them if you have no list', 'No password', 'Great for Reels and posts'] },
@@ -1098,7 +1110,7 @@ const SERVICES = [
 
   { id: 'tt-comments-50', cat: 'social', icon: 'tiktok',
     title: { ar: '50 تعليق تيك توك', en: '50 TikTok comments' },
-    price: 5390, old: 6740, sold: 270, rating: 4.7, speed: { ar: 'يبدأ خلال 1–6 ساعات', en: 'Starts in 1–6 hours' },
+    price: 25, old: 35, sold: 270, rating: 4.7, speed: { ar: 'يبدأ خلال 1–6 ساعات', en: 'Starts in 1–6 hours' },
     refill: { ar: 'لا ينطبق', en: 'Not applicable' },
     desc: { ar: ['تعليقات قصيرة طبيعية على الفيديو', 'ترفع التفاعل ووقت المشاهدة', 'بدون باسورد', 'تقدر تبعت التعليقات بنفسك'],
             en: ['Short natural comments on the video', 'Lifts engagement and watch time', 'No password', 'You can send your own comment list'] },
@@ -1107,7 +1119,7 @@ const SERVICES = [
   /* ---------------- live ---------------- */
   { id: 'live-viewers-500', cat: 'social', icon: 'broadcast',
     title: { ar: '500 مشاهد بث مباشر — ساعة', en: '500 live viewers — 1 hour' },
-    price: 250, old: 340, sold: 145, rating: 4.6, speed: { ar: 'يبدأ مع بداية البث', en: 'Starts when you go live' },
+    price: 35, old: 45, sold: 145, rating: 4.6, speed: { ar: 'يبدأ مع بداية البث', en: 'Starts when you go live' },
     refill: { ar: 'تعويض إذا البث انقطع', en: 'Refill if the stream drops' },
     desc: { ar: ['مشاهدين متزامنين طول البث', 'ينفع على انستجرام وتيك توك ويوتيوب', 'بدون باسورد', 'تحجز الموعد قبل البث بـ24 ساعة'],
             en: ['Concurrent viewers for the whole stream', 'Works on Instagram, TikTok and YouTube', 'No password', 'Book the slot 24h before going live'] },
@@ -1115,7 +1127,7 @@ const SERVICES = [
 
   { id: 'live-viewers-1000', cat: 'social', icon: 'broadcast',
     title: { ar: '1000 مشاهد بث مباشر — ساعة', en: '1,000 live viewers — 1 hour' },
-    price: 420, old: 560, sold: 60, rating: 4.5, speed: { ar: 'يبدأ مع بداية البث', en: 'Starts when you go live' },
+    price: 70, old: 90, sold: 60, rating: 4.5, speed: { ar: 'يبدأ مع بداية البث', en: 'Starts when you go live' },
     refill: { ar: 'تعويض إذا البث انقطع', en: 'Refill if the stream drops' },
     soldOut: true,
     desc: { ar: ['مشاهدين متزامنين طول البث', 'مناسب للإطلاقات والعروض المباشرة', 'بدون باسورد', 'الحجز قبل الموعد بـ24 ساعة'],
@@ -1125,7 +1137,7 @@ const SERVICES = [
   /* ---------------- telegram ---------------- */
   { id: 'tg-members-1k', cat: 'social', icon: 'telegram',
     title: { ar: '1000 عضو تلجرام', en: '1,000 Telegram members' },
-    price: 6740, old: 8430, sold: 520, rating: 4.7, speed: { ar: 'يبدأ خلال 0–6 ساعات', en: 'Starts in 0–6 hours' },
+    price: 70, old: 90, sold: 520, rating: 4.7, speed: { ar: 'يبدأ خلال 0–6 ساعات', en: 'Starts in 0–6 hours' },
     refill: { ar: 'ضمان تعويض 30 يوم', en: '30-day refill guarantee' },
     desc: { ar: ['أعضاء للقناة أو الجروب', 'مناسب لقنوات العروض والأخبار', 'بدون صلاحيات على القناة', 'تسليم متدرج'],
             en: ['Members for a channel or group', 'Good for offers and news channels', 'No admin rights needed', 'Drip delivery'] },
@@ -1133,7 +1145,7 @@ const SERVICES = [
 
   { id: 'tg-views-5k', cat: 'social', icon: 'telegram',
     title: { ar: '5000 مشاهدة بوست تلجرام', en: '5,000 Telegram post views' },
-    price: 1240, old: 1550, sold: 390, rating: 4.7, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
+    price: 30, old: 40, sold: 390, rating: 4.7, speed: { ar: 'يبدأ خلال 0–30 دقيقة', en: 'Starts in 0–30 min' },
     refill: { ar: 'تعويض 14 يوم', en: '14-day refill' },
     desc: { ar: ['مشاهدات على بوستات القناة', 'ترفع ترتيب القناة في البحث', 'بدون صلاحيات', 'تقدر تختار البوست'],
             en: ['Views on channel posts', 'Improves channel search ranking', 'No admin rights', 'Pick the post'] },
@@ -1142,7 +1154,7 @@ const SERVICES = [
   /* ---------------- subscriptions ---------------- */
   { id: 'sub-netflix-1m', cat: 'subs', icon: 'crown',
     title: { ar: 'اشتراك نتفليكس — شهر', en: 'Netflix subscription — 1 month' },
-    price: 130, old: 190, sold: 410, rating: 4.5, speed: { ar: 'تفعيل خلال 1–6 ساعات', en: 'Activated in 1–6 hours' },
+    price: 70, old: 90, sold: 410, rating: 4.5, speed: { ar: 'تفعيل خلال 1–6 ساعات', en: 'Activated in 1–6 hours' },
     refill: { ar: 'استبدال مجاني إذا الحساب انقفل خلال 7 أيام', en: 'Free replacement if the account closes within 7 days' },
     desc: { ar: ['اشتراك شهر كامل على إيميلك', 'بيتفعل على حسابك أو حساب جاهز حسب اختيارك', 'استبدال أو استرجاع إذا الحساب انقفل خلال 7 أيام', 'دعم على واتساب طول مدة الاشتراك'],
             en: ['A full month on your email', 'Activated on your account or a ready one, your pick', 'Replacement or refund if it closes within 7 days', 'WhatsApp support for the whole period'] },
@@ -1150,7 +1162,7 @@ const SERVICES = [
 
   { id: 'sub-spotify-3m', cat: 'subs', icon: 'crown',
     title: { ar: 'سبوتيفاي بريميوم — 3 شهور', en: 'Spotify Premium — 3 months' },
-    price: 190, old: 280, sold: 330, rating: 4.6, speed: { ar: 'تفعيل خلال 1–6 ساعات', en: 'Activated in 1–6 hours' },
+    price: 70, old: 90, sold: 330, rating: 4.6, speed: { ar: 'تفعيل خلال 1–6 ساعات', en: 'Activated in 1–6 hours' },
     refill: { ar: 'استبدال مجاني إذا الحساب انقفل خلال 7 أيام', en: 'Free replacement if the account closes within 7 days' },
     desc: { ar: ['بريميوم فردي بدون إعلانات', 'بيتفعل على إيميلك الشخصي', 'استبدال أو استرجاع إذا الحساب انقفل خلال 7 أيام', 'تقدر تجدد من المتجر بنفس السعر'],
             en: ['Individual premium, no ads', 'Activated on your own email', 'Replacement or refund if it closes within 7 days', 'Renew from the store at the same price'] },
@@ -1158,7 +1170,7 @@ const SERVICES = [
 
   { id: 'sub-shahid-1m', cat: 'subs', icon: 'crown',
     title: { ar: 'شاهد VIP — شهر', en: 'Shahid VIP — 1 month' },
-    price: 110, old: 160, sold: 205, rating: 4.6, speed: { ar: 'تفعيل خلال 1–6 ساعات', en: 'Activated in 1–6 hours' },
+    price: 70, old: 90, sold: 205, rating: 4.6, speed: { ar: 'تفعيل خلال 1–6 ساعات', en: 'Activated in 1–6 hours' },
     refill: { ar: 'استبدال مجاني إذا الحساب انقفل خلال 7 أيام', en: 'Free replacement if the account closes within 7 days' },
     desc: { ar: ['مشاهدة بدون إعلانات مع المحتوى الحصري', 'بيتفعل على إيميلك', 'استبدال أو استرجاع إذا الحساب انقفل خلال 7 أيام', 'دعم عربي على واتساب'],
             en: ['Ad-free viewing with exclusives', 'Activated on your email', 'Replacement or refund if it closes within 7 days', 'Arabic support on WhatsApp'] },
@@ -1166,7 +1178,7 @@ const SERVICES = [
 
   { id: 'sub-ytpremium-1m', cat: 'subs', icon: 'crown',
     title: { ar: 'يوتيوب بريميوم — شهر', en: 'YouTube Premium — 1 month' },
-    price: 95, old: 140, sold: 260, rating: 4.5, speed: { ar: 'تفعيل خلال 1–6 ساعات', en: 'Activated in 1–6 hours' },
+    price: 70, old: 90, sold: 260, rating: 4.5, speed: { ar: 'تفعيل خلال 1–6 ساعات', en: 'Activated in 1–6 hours' },
     refill: { ar: 'استبدال مجاني إذا الحساب انقفل خلال 7 أيام', en: 'Free replacement if the account closes within 7 days' },
     desc: { ar: ['بدون إعلانات مع تشغيل في الخلفية', 'بيتفعل على إيميلك أو حساب جوجل', 'استبدال أو استرجاع إذا الحساب انقفل خلال 7 أيام', 'تقدر تجدد شهريًا'],
             en: ['Ad-free with background play', 'Activated on your email or Google account', 'Replacement or refund if it closes within 7 days', 'Renew monthly'] },
@@ -1174,7 +1186,7 @@ const SERVICES = [
 
   { id: 'sub-canva-1m', cat: 'subs', icon: 'crown',
     title: { ar: 'كانفا برو — شهر', en: 'Canva Pro — 1 month' },
-    price: 70, old: 110, sold: 480, rating: 4.7, speed: { ar: 'تفعيل خلال 1–3 ساعات', en: 'Activated in 1–3 hours' },
+    price: 70, old: 90, sold: 480, rating: 4.7, speed: { ar: 'تفعيل خلال 1–3 ساعات', en: 'Activated in 1–3 hours' },
     refill: { ar: 'استبدال مجاني إذا الحساب انقفل خلال 7 أيام', en: 'Free replacement if the account closes within 7 days' },
     desc: { ar: ['كل قوالب برو والخطوط والمؤثرات', 'بيتفعل على إيميلك', 'استبدال أو استرجاع إذا الحساب انقفل خلال 7 أيام', 'مناسب لأصحاب المتاجر والمحتوى'],
             en: ['All Pro templates, fonts and effects', 'Activated on your email', 'Replacement or refund if it closes within 7 days', 'Great for shop owners and creators'] },
@@ -1220,7 +1232,7 @@ const CATALOG = [
   /* ---------------- design ---------------- */
   { id: 'ds-logo', cat: 'design', icon: 'palette', from: true,
     title: { ar: 'تصميم لوجو احترافي', en: 'Professional logo design' },
-    price: 1200, old: 1600, sold: 210, rating: 4.9,
+    price: 70, old: 90, sold: 210, rating: 4.9,
     speed: { ar: 'أول مسودة خلال 3 أيام عمل', en: 'First draft in 3 business days' },
     refill: { ar: '3 تعديلات مجانية', en: '3 free revisions' },
     desc: { ar: ['3 مقترحات مختلفة تختار منهم', 'ملفات مفتوحة PNG و SVG و PDF', 'ملكية كاملة للتصميم باسمك'],
@@ -1230,7 +1242,7 @@ const CATALOG = [
 
   { id: 'ds-brand', cat: 'design', icon: 'layers', from: true,
     title: { ar: 'هوية بصرية كاملة', en: 'Full brand identity' },
-    price: 4500, old: 5800, sold: 64, rating: 4.8,
+    price: 70, old: 90, sold: 64, rating: 4.8,
     speed: { ar: 'أول عرض خلال 5 أيام عمل', en: 'First presentation in 5 business days' },
     refill: { ar: 'جولتين تعديل', en: 'Two revision rounds' },
     desc: { ar: ['لوجو + ألوان + خطوط + استخدامات', 'دليل هوية PDF جاهز للمطبوعات', 'قوالب سوشيال بنفس الهوية'],
@@ -1240,7 +1252,7 @@ const CATALOG = [
 
   { id: 'ds-social', cat: 'design', icon: 'share', from: true,
     title: { ar: '10 قوالب سوشيال ميديا', en: '10 social media templates' },
-    price: 900, old: 1200, sold: 148, rating: 4.7,
+    price: 70, old: 90, sold: 148, rating: 4.7,
     speed: { ar: 'التسليم خلال 3 أيام عمل', en: 'Delivered in 3 business days' },
     refill: { ar: 'تعديلين مجانيين', en: 'Two free revisions' },
     desc: { ar: ['10 قوالب مربعة جاهزة للنشر', 'ملفات قابلة للتعديل على كانفا', 'مقاسات ستوري وريلز بعد'],
@@ -1250,7 +1262,7 @@ const CATALOG = [
 
   { id: 'ds-pack', cat: 'design', icon: 'gift', from: true,
     title: { ar: 'تصميم تغليف منتج', en: 'Product packaging design' },
-    price: 1500, old: 2000, sold: 52, rating: 4.7,
+    price: 70, old: 90, sold: 52, rating: 4.7,
     speed: { ar: 'أول مسودة خلال 4 أيام عمل', en: 'First draft in 4 business days' },
     refill: { ar: 'تعديلين مجانيين', en: 'Two free revisions' },
     desc: { ar: ['تصميم العلبة أو الكيس أو الملصق', 'ملف جاهز للمطبعة بحدود القص', 'نسخة موك-أب للعرض على العملاء'],
@@ -1260,7 +1272,7 @@ const CATALOG = [
 
   { id: 'ds-thumb', cat: 'design', icon: 'video', from: false,
     title: { ar: 'ثمبنيل يوتيوب (3 تصاميم)', en: 'YouTube thumbnail (3 designs)' },
-    price: 450, old: 600, sold: 190, rating: 4.8,
+    price: 70, old: 90, sold: 190, rating: 4.8,
     speed: { ar: 'التسليم خلال 48 ساعة', en: 'Delivered in 48 hours' },
     refill: { ar: 'تعديل مجاني', en: 'One free revision' },
     desc: { ar: ['3 تصاميم تختار منهم واحد', 'مقاس 1280×720 بجودة عالية', 'نص واضح يقرأ على الموبايل'],
@@ -1271,7 +1283,7 @@ const CATALOG = [
   /* ---------------- web ---------------- */
   { id: 'wb-landing', cat: 'web', icon: 'code', from: true,
     title: { ar: 'لاندنج بيدج احترافية', en: 'Professional landing page' },
-    price: 3500, old: 4500, sold: 96, rating: 4.9,
+    price: 70, old: 90, sold: 96, rating: 4.9,
     speed: { ar: 'التسليم 7–10 أيام عمل', en: 'Delivered in 7–10 business days' },
     refill: { ar: 'جولتين تعديل + شهر دعم', en: 'Two revisions + one month of support' },
     desc: { ar: ['صفحة عربية RTL سريعة ومتوافقة مع الموبايل', 'فورم تواصل وواتساب وزر طلب', 'تحسين أساسي للسرعة والسيو'],
@@ -1281,7 +1293,7 @@ const CATALOG = [
 
   { id: 'wb-store', cat: 'web', icon: 'cart', from: true,
     title: { ar: 'متجر إلكتروني كامل', en: 'Full online store' },
-    price: 9000, old: 12000, sold: 41, rating: 4.8,
+    price: 70, old: 90, sold: 41, rating: 4.8,
     speed: { ar: 'التسليم 3–4 أسابيع', en: 'Delivered in 3–4 weeks' },
     refill: { ar: 'شهرين دعم بعد التسليم', en: 'Two months of support after delivery' },
     desc: { ar: ['صفحات منتجات وسلة وطلب', 'لوحة إدارة للمخزون والأوردرات', 'ربط واتساب ودفع يدوي من الأول'],
@@ -1291,7 +1303,7 @@ const CATALOG = [
 
   { id: 'wb-booking', cat: 'web', icon: 'clock', from: true,
     title: { ar: 'موقع حجز مواعيد', en: 'Appointment booking site' },
-    price: 6500, old: 8000, sold: 28, rating: 4.7,
+    price: 70, old: 90, sold: 28, rating: 4.7,
     speed: { ar: 'التسليم 2–3 أسابيع', en: 'Delivered in 2–3 weeks' },
     refill: { ar: 'شهر دعم بعد التسليم', en: 'One month of support after delivery' },
     desc: { ar: ['حجز بالمواعيد المتاحة تلقائيًا', 'تأكيد على واتساب أو إيميل', 'لوحة لعرض الحجوزات وإدارتها'],
@@ -1301,7 +1313,7 @@ const CATALOG = [
 
   { id: 'wb-portfolio', cat: 'web', icon: 'user', from: false,
     title: { ar: 'موقع شخصي / بورتفوليو', en: 'Personal site / portfolio' },
-    price: 2500, old: 3200, sold: 87, rating: 4.8,
+    price: 70, old: 90, sold: 87, rating: 4.8,
     speed: { ar: 'التسليم 5–7 أيام عمل', en: 'Delivered in 5–7 business days' },
     refill: { ar: 'جولة تعديل + شهر دعم', en: 'One revision + one month of support' },
     desc: { ar: ['صفحة واحدة أنيقة لأعمالك', 'معرض صور وفيديو وسيرة', 'لينك جاهز للبيو'],
@@ -1311,7 +1323,7 @@ const CATALOG = [
 
   { id: 'wb-speed', cat: 'web', icon: 'bolt', from: true,
     title: { ar: 'تحسين سرعة وصيانة موقع', en: 'Site speed & maintenance' },
-    price: 800, old: 1100, sold: 133, rating: 4.7,
+    price: 70, old: 90, sold: 133, rating: 4.7,
     speed: { ar: 'التسليم 3–5 أيام عمل', en: 'Delivered in 3–5 business days' },
     refill: { ar: 'شهر متابعة', en: 'One month of follow-up' },
     desc: { ar: ['تسريع التحميل وضغط الصور', 'إصلاح أخطاء وروابط مكسورة', 'نسخة احتياطية قبل أي تعديل'],
@@ -1322,7 +1334,7 @@ const CATALOG = [
   /* ---------------- bundles ---------------- */
   { id: 'bd-launch', cat: 'bundles', icon: 'rocket', from: false,
     title: { ar: 'باقة الانطلاقة — حساب جديد', en: 'Launch bundle — new account' },
-    price: 900, old: 1250, sold: 176, rating: 4.9,
+    price: 70, old: 90, sold: 176, rating: 4.9,
     speed: { ar: 'البدء خلال ساعة من تأكيد الدفع', en: 'Starts within an hour of payment' },
     refill: { ar: 'ضمان تعويض 30 يوم', en: '30-day refill guarantee' },
     desc: { ar: ['2000 متابع + 5000 مشاهدة + 300 لايك', 'مناسبة لحساب جديد على انستجرام أو تيك توك', 'تسليم متدرج على 3 أيام'],
@@ -1331,7 +1343,7 @@ const CATALOG = [
 
   { id: 'bd-store', cat: 'bundles', icon: 'cart', from: true,
     title: { ar: 'باقة متجر جديد', en: 'New store bundle' },
-    price: 6500, old: 8200, sold: 37, rating: 4.8,
+    price: 70, old: 90, sold: 37, rating: 4.8,
     speed: { ar: 'التسليم 2–3 أسابيع', en: 'Delivered in 2–3 weeks' },
     refill: { ar: 'شهر دعم', en: 'One month of support' },
     desc: { ar: ['لاندنج بيدج + دومين واستضافة سنة', 'هوية مبسطة وقوالب سوشيال', 'ربط واتساب وتحليلات'],
@@ -1341,7 +1353,7 @@ const CATALOG = [
 
   { id: 'bd-content', cat: 'bundles', icon: 'palette', from: false,
     title: { ar: 'باقة محتوى شهر كامل', en: 'Full month of content' },
-    price: 1800, old: 2400, sold: 92, rating: 4.7,
+    price: 70, old: 90, sold: 92, rating: 4.7,
     speed: { ar: 'البدء خلال 48 ساعة', en: 'Starts within 48 hours' },
     refill: { ar: 'جولة تعديل على الباقة', en: 'One revision round on the pack' },
     desc: { ar: ['12 بوست بتصميم ونص جاهز للنشر', 'تقويم نشر شهري', 'كتابة الكابشن والهاشتاج'],
@@ -1351,7 +1363,7 @@ const CATALOG = [
 
   { id: 'bd-growth30', cat: 'bundles', icon: 'rocket', from: false,
     title: { ar: 'باقة نمو 30 يوم', en: '30-day growth bundle' },
-    price: 1400, old: 1900, sold: 118, rating: 4.8,
+    price: 70, old: 90, sold: 118, rating: 4.8,
     speed: { ar: 'البدء خلال ساعة', en: 'Starts within an hour' },
     refill: { ar: 'ضمان تعويض 30 يوم', en: '30-day refill guarantee' },
     desc: { ar: ['توزيع مشاهدات ولايكات على 8 بوستات', 'متابعين موزعين على الشهر', 'متابعة أسبوعية على واتساب'],
@@ -1360,7 +1372,7 @@ const CATALOG = [
 
   { id: 'bd-brand-site', cat: 'bundles', icon: 'layers', from: true,
     title: { ar: 'باقة هوية + موقع', en: 'Identity + website bundle' },
-    price: 5000, old: 6500, sold: 24, rating: 4.8,
+    price: 70, old: 90, sold: 24, rating: 4.8,
     speed: { ar: 'التسليم 2–3 أسابيع', en: 'Delivered in 2–3 weeks' },
     refill: { ar: 'جولتي تعديل + شهر دعم', en: 'Two revisions + one month of support' },
     desc: { ar: ['لوجو وهوية بصرية كاملة', 'لاندنج بيدج بنفس الهوية', 'دليل استخدام الهوية على السوشيال'],
@@ -1371,7 +1383,7 @@ const CATALOG = [
   /* ---------------- usernames ---------------- */
   { id: 'un-ig', cat: 'usernames', icon: 'instagram', from: true,
     title: { ar: 'يوزر انستجرام قصير', en: 'Short Instagram username' },
-    price: 8090, old: 10110, sold: 66, rating: 4.6,
+    price: 70, old: 90, sold: 66, rating: 4.6,
     speed: { ar: 'النقل خلال 24–72 ساعة', en: 'Transferred in 24–72 hours' },
     refill: { ar: 'بديل إذا اليوزر اتحجز', en: 'A backup if it gets taken' },
     desc: { ar: ['يوزر من 5 لـ8 حروف بدون أرقام', 'نقل ملكية على الحساب مباشرة', 'تأكيد كتابي قبل النقل'],
@@ -1381,7 +1393,7 @@ const CATALOG = [
 
   { id: 'un-tt', cat: 'usernames', icon: 'tiktok', from: true,
     title: { ar: 'يوزر تيك توك مميز', en: 'Premium TikTok username' },
-    price: 2880, old: 3600, sold: 44, rating: 4.5,
+    price: 70, old: 90, sold: 44, rating: 4.5,
     speed: { ar: 'النقل خلال 24–72 ساعة', en: 'Transferred in 24–72 hours' },
     refill: { ar: 'بديل إذا اليوزر اتحجز', en: 'A backup if it gets taken' },
     desc: { ar: ['يوزر قصير وسهل الحفظ', 'مناسب للبراند أو الاسم الشخصي', 'تأكيد الإتاحة قبل الدفع'],
@@ -1391,7 +1403,7 @@ const CATALOG = [
 
   { id: 'un-x', cat: 'usernames', icon: 'x', from: true,
     title: { ar: 'يوزر X (تويتر) نادر', en: 'Rare X (Twitter) handle' },
-    price: 17230, old: 21540, sold: 21, rating: 4.6,
+    price: 70, old: 90, sold: 21, rating: 4.6,
     speed: { ar: 'النقل خلال 48–96 ساعة', en: 'Transferred in 48–96 hours' },
     refill: { ar: 'بديل إذا اليوزر اتحجز', en: 'A backup if it gets taken' },
     desc: { ar: ['يوزر كلمة واحدة أو حروف قليلة', 'ينفع لبراند أو مشروع جديد', 'إثبات ملكية قبل وبعد النقل'],
@@ -1401,7 +1413,7 @@ const CATALOG = [
 
   { id: 'un-tg', cat: 'usernames', icon: 'telegram', from: true,
     title: { ar: 'يوزر تلجرام قصير', en: 'Short Telegram username' },
-    price: 2880, old: 3600, sold: 38, rating: 4.5,
+    price: 70, old: 90, sold: 38, rating: 4.5,
     speed: { ar: 'النقل خلال 24–48 ساعة', en: 'Transferred in 24–48 hours' },
     refill: { ar: 'بديل إذا اليوزر اتحجز', en: 'A backup if it gets taken' },
     desc: { ar: ['يوزر قصير للقناة أو الحساب', 'مناسب لقناة عروض أو محتوى', 'تأكيد الإتاحة قبل الدفع'],
@@ -1411,7 +1423,7 @@ const CATALOG = [
 
   { id: 'un-two', cat: 'usernames', icon: 'star', from: true,
     title: { ar: 'يوزر حرفين — أعلى فئة', en: 'Two-letter username — top tier' },
-    price: 34460, old: 43080, sold: 9, rating: 4.7,
+    price: 70, old: 90, sold: 9, rating: 4.7,
     speed: { ar: 'النقل خلال 72–120 ساعة', en: 'Transferred in 72–120 hours' },
     refill: { ar: 'بديل معتمد إذا ما متاح', en: 'An approved backup if unavailable' },
     desc: { ar: ['يوزر حرفين أو رقم واحد مميز', 'أعلى فئة في السوق وأقلها توفرًا', 'عقد بسيط يوضح النقل والملكية'],
@@ -1422,7 +1434,7 @@ const CATALOG = [
   /* ---------------- managed services ---------------- */
   { id: 'sv-ig-manage', cat: 'services', icon: 'instagram', from: true,
     title: { ar: 'إدارة حساب انستجرام — شهر', en: 'Instagram account management — month' },
-    price: 2500, old: 3200, sold: 58, rating: 4.8,
+    price: 70, old: 90, sold: 58, rating: 4.8,
     speed: { ar: 'البدء خلال 3 أيام عمل', en: 'Starts within 3 business days' },
     refill: { ar: 'تقرير شهري + اجتماع', en: 'Monthly report + a call' },
     desc: { ar: ['12 بوست و8 ستوري بتصميم ونص', 'رد على الرسائل والتعليقات', 'تقرير شهري بأرقام الوصول والتفاعل'],
@@ -1432,7 +1444,7 @@ const CATALOG = [
 
   { id: 'sv-tt-manage', cat: 'services', icon: 'tiktok', from: true,
     title: { ar: 'إدارة حساب تيك توك — شهر', en: 'TikTok account management — month' },
-    price: 2200, old: 2800, sold: 47, rating: 4.7,
+    price: 70, old: 90, sold: 47, rating: 4.7,
     speed: { ar: 'البدء خلال 3 أيام عمل', en: 'Starts within 3 business days' },
     refill: { ar: 'تقرير شهري', en: 'Monthly report' },
     desc: { ar: ['12 فيديو قصير بمونتاج وكتابة أفكار', 'نشر وتحسين الهاشتاجات', 'تحليل أداء الفيديوهات أسبوعيًا'],
@@ -1442,7 +1454,7 @@ const CATALOG = [
 
   { id: 'sv-copy', cat: 'services', icon: 'comment', from: true,
     title: { ar: 'كتابة محتوى — 12 بوست', en: 'Content writing — 12 posts' },
-    price: 1500, old: 1900, sold: 81, rating: 4.8,
+    price: 70, old: 90, sold: 81, rating: 4.8,
     speed: { ar: 'التسليم خلال 5 أيام عمل', en: 'Delivered in 5 business days' },
     refill: { ar: 'جولة تعديل مجانية', en: 'One free revision round' },
     desc: { ar: ['نصوص عربية بلهجة تختارها', 'كابشن وهاشتاج لكل بوست', 'تقويم نشر مقترح'],
@@ -1452,7 +1464,7 @@ const CATALOG = [
 
   { id: 'sv-ads', cat: 'services', icon: 'bolt', from: true,
     title: { ar: 'إدارة حملة إعلانية', en: 'Ad campaign management' },
-    price: 1800, old: 2400, sold: 63, rating: 4.6,
+    price: 70, old: 90, sold: 63, rating: 4.6,
     speed: { ar: 'البدء خلال 48 ساعة', en: 'Starts within 48 hours' },
     refill: { ar: 'تحسين أسبوعي', en: 'Weekly optimisation' },
     desc: { ar: ['إعداد الحملة والاستهداف', '3 تصاميم إعلانية', 'تحسين أسبوعي وتقرير'],
@@ -1462,7 +1474,7 @@ const CATALOG = [
 
   { id: 'sv-report', cat: 'services', icon: 'layers', from: false,
     title: { ar: 'تقرير وتحليل أداء شهري', en: 'Monthly performance report' },
-    price: 900, old: 1200, sold: 74, rating: 4.7,
+    price: 70, old: 90, sold: 74, rating: 4.7,
     speed: { ar: 'التسليم خلال 3 أيام عمل', en: 'Delivered in 3 business days' },
     refill: { ar: 'مكالمة شرح 30 دقيقة', en: 'A 30-minute walkthrough call' },
     desc: { ar: ['تقرير PDF بأرقام كل منصة', 'مقارنة بالشهر السابق', 'توصيات للشهر الجاي'],
@@ -1473,7 +1485,7 @@ const CATALOG = [
   /* ---------------- add-ons ---------------- */
   { id: 'ft-domain', cat: 'features', icon: 'lock', from: false,
     title: { ar: 'دومين واستضافة سنة', en: 'Domain & hosting for a year' },
-    price: 1200, old: 1500, sold: 132, rating: 4.8,
+    price: 70, old: 90, sold: 132, rating: 4.8,
     speed: { ar: 'التفعيل خلال 24–48 ساعة', en: 'Live in 24–48 hours' },
     refill: { ar: 'دعم سنة على الاستضافة', en: 'A year of hosting support' },
     desc: { ar: ['دومين .com أو .store باسمك', 'استضافة سنة كاملة مع شهادة SSL', 'ربط الدومين بالموقع'],
@@ -1483,7 +1495,7 @@ const CATALOG = [
 
   { id: 'ft-email', cat: 'features', icon: 'at', from: false,
     title: { ar: 'بريد احترافي باسم دومينك', en: 'Professional email on your domain' },
-    price: 600, old: 800, sold: 96, rating: 4.7,
+    price: 70, old: 90, sold: 96, rating: 4.7,
     speed: { ar: 'التفعيل خلال 24 ساعة', en: 'Live in 24 hours' },
     refill: { ar: 'إعداد 3 حسابات', en: 'Three mailboxes set up' },
     desc: { ar: ['إيميل باسم المتجر ما جيميل', 'إعداد SPF و DKIM ضد السبام', '3 حسابات جاهزة'],
@@ -1493,7 +1505,7 @@ const CATALOG = [
 
   { id: 'ft-seo', cat: 'features', icon: 'search', from: true,
     title: { ar: 'تهيئة سيو أساسية', en: 'Essential SEO setup' },
-    price: 1500, old: 2000, sold: 71, rating: 4.7,
+    price: 70, old: 90, sold: 71, rating: 4.7,
     speed: { ar: 'التسليم 5–7 أيام عمل', en: 'Delivered in 5–7 business days' },
     refill: { ar: 'متابعة شهر', en: 'One month of follow-up' },
     desc: { ar: ['عناوين ووصف لكل صفحة', 'خريطة موقع وتسجيل في جوجل', 'تحسين السرعة والبنية'],
@@ -1503,7 +1515,7 @@ const CATALOG = [
 
   { id: 'ft-pay', cat: 'features', icon: 'wallet', from: true,
     title: { ar: 'ربط بوابة دفع مصرية', en: 'Egyptian payment gateway setup' },
-    price: 1800, old: 2400, sold: 33, rating: 4.6,
+    price: 70, old: 90, sold: 33, rating: 4.6,
     speed: { ar: 'التفعيل 3–7 أيام عمل', en: 'Live in 3–7 business days' },
     refill: { ar: 'دعم أسبوعين بعد التفعيل', en: 'Two weeks of support after going live' },
     desc: { ar: ['ربط Paymob أو فوري بالمتجر', 'اختبار الدفع والاسترجاع', 'تدريب على لوحة المدفوعات'],
@@ -1513,7 +1525,7 @@ const CATALOG = [
 
   { id: 'ft-analytics', cat: 'features', icon: 'layers', from: false,
     title: { ar: 'تحليلات وتتبع الزوار', en: 'Analytics & visitor tracking' },
-    price: 700, old: 900, sold: 58, rating: 4.7,
+    price: 70, old: 90, sold: 58, rating: 4.7,
     speed: { ar: 'التفعيل خلال 48 ساعة', en: 'Live in 48 hours' },
     refill: { ar: 'إعداد تقرير جاهز', en: 'A ready-made report set up' },
     desc: { ar: ['تثبيت Google Analytics 4', 'تتبع الطلبات والأزرار', 'لوحة أرقام بسيطة تتابع منها'],
@@ -1541,7 +1553,7 @@ const ACC_REPLACE = {
 const ACCOUNTS = [
   { id: 'acc-ig-aged', cat: 'accounts', icon: 'instagram',
     title: { ar: 'حساب إنستقرام قديم بدون متابعين', en: 'Aged Instagram account, no followers' },
-    price: 400, old: 500, srcUSD: 7.45, sold: 96, rating: 4.8,
+    price: 70, old: 90, srcUSD: 7.45, sold: 96, rating: 4.8,
     speed: { ar: 'التسليم خلال ساعة من تأكيد الدفع', en: 'Delivered within an hour of payment' },
     refill: { ar: 'استبدال 48 ساعة', en: '48-hour replacement' },
     specs: [
@@ -1558,7 +1570,7 @@ const ACCOUNTS = [
 
   { id: 'acc-ig-1k', cat: 'accounts', icon: 'instagram',
     title: { ar: 'حساب إنستقرام 1000 متابع', en: 'Instagram account, 1k followers' },
-    price: 1000, old: 1250, srcUSD: 18.61, sold: 41, rating: 4.7,
+    price: 70, old: 90, srcUSD: 18.61, sold: 41, rating: 4.7,
     speed: { ar: 'التسليم خلال 3 ساعات من تأكيد الدفع', en: 'Delivered within 3 hours of payment' },
     refill: { ar: 'استبدال 48 ساعة', en: '48-hour replacement' },
     specs: [
@@ -1575,7 +1587,7 @@ const ACCOUNTS = [
 
   { id: 'acc-ig-5k', cat: 'accounts', icon: 'instagram',
     title: { ar: 'حساب إنستقرام 5000 متابع', en: 'Instagram account, 5k followers' },
-    price: 3580, old: 4480, srcUSD: 66.47, sold: 12, rating: 4.6,
+    price: 325, old: 410, srcUSD: 66.47, sold: 12, rating: 4.6,
     speed: { ar: 'التسليم خلال 6 ساعات من تأكيد الدفع', en: 'Delivered within 6 hours of payment' },
     refill: { ar: 'استبدال 48 ساعة', en: '48-hour replacement' },
     specs: [
@@ -1592,7 +1604,7 @@ const ACCOUNTS = [
 
   { id: 'acc-x-aged', cat: 'accounts', icon: 'x',
     title: { ar: 'حساب إكس (تويتر) قديم', en: 'Aged X (Twitter) account' },
-    price: 2430, old: 3040, srcUSD: 45, sold: 54, rating: 4.7,
+    price: 70, old: 90, srcUSD: 45, sold: 54, rating: 4.7,
     speed: { ar: 'التسليم خلال ساعة من تأكيد الدفع', en: 'Delivered within an hour of payment' },
     refill: { ar: 'استبدال 48 ساعة', en: '48-hour replacement' },
     specs: [
@@ -1609,7 +1621,7 @@ const ACCOUNTS = [
 
   { id: 'acc-x-10k', cat: 'accounts', icon: 'x', from: true,
     title: { ar: 'حساب إكس بمتابعين (من 10 آلاف)', en: 'X account with followers (from 10k)' },
-    price: 15100, old: 18880, srcUSD: 280, sold: 6, rating: 4.6,
+    price: 625, old: 785, srcUSD: 280, sold: 6, rating: 4.6,
     speed: { ar: 'التسليم 24 ساعة من تأكيد الدفع', en: 'Delivered 24 hours after payment' },
     refill: { ar: 'استبدال 48 ساعة', en: '48-hour replacement' },
     specs: [
@@ -1626,7 +1638,7 @@ const ACCOUNTS = [
 
   { id: 'acc-tiktok-1k', cat: 'accounts', icon: 'tiktok',
     title: { ar: 'حساب تيك توك 1000 متابع', en: 'TikTok account, 1k followers' },
-    price: 645, old: 805, srcUSD: 11.95, sold: 18, rating: 4.6,
+    price: 70, old: 90, srcUSD: 11.95, sold: 18, rating: 4.6,
     speed: { ar: 'التسليم خلال 6 ساعات من تأكيد الدفع', en: 'Delivered within 6 hours of payment' },
     refill: { ar: 'استبدال 48 ساعة', en: '48-hour replacement' },
     specs: [
@@ -1643,7 +1655,7 @@ const ACCOUNTS = [
 
   { id: 'acc-tiktok-10k', cat: 'accounts', icon: 'tiktok', from: true,
     title: { ar: 'حساب تيك توك بمتابعين (من 10 آلاف)', en: 'TikTok account with followers (from 10k)' },
-    price: 1000, old: 1250, srcUSD: 18.58, sold: 4, rating: 4.5,
+    price: 625, old: 785, srcUSD: 18.58, sold: 4, rating: 4.5,
     speed: { ar: 'التسليم 24 ساعة من تأكيد الدفع', en: 'Delivered 24 hours after payment' },
     refill: { ar: 'استبدال 48 ساعة', en: '48-hour replacement' },
     specs: [
@@ -1660,7 +1672,7 @@ const ACCOUNTS = [
 
   { id: 'acc-verify', cat: 'accounts', icon: 'badge', from: true,
     title: { ar: 'توثيق حساب (العلامة الزرقاء)', en: 'Account verification (blue badge)' },
-    price: 1620, old: 2025, srcUSD: 30,
+    price: 70, old: 90, srcUSD: 30,
     caveat: { ar: 'عز بيبيع توثيق تويتر بالعلامة الزرقاء لمدة شهر بـ30$. سعرنا مبني على الفئة هذي، ومدة الخدمة عندنا 30–60 يوم حسب المنصة.', en: 'Priced on the reference store listing for the closest tier; see the base price above.' }, sold: 9, rating: 4.5,
     speed: { ar: 'المدة 30 – 60 يوم حسب المنصة', en: '30 – 60 days depending on the platform' },
     refill: { ar: 'متابعة لحد القرار', en: 'Follow-up until a decision' },
